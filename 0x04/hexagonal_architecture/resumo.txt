@@ -1,0 +1,16 @@
+A Arquitetura Hexagonal (também chamada de Ports and Adapters) é um padrão arquitetural que isola o núcleo da aplicação (domínio e regras de negócio) das preocupações externas por meio de "ports" e "adapters". Foi proposta por Alistair Cockburn. O núcleo contém a lógica essencial; todas as interações com o mundo exterior (UI, banco de dados, sistema de arquivos, serviços) passam por portas (interfaces) que são implementadas por adaptadores concretos, permitindo que a aplicação seja acionada e que acione recursos externos de forma desacoplada.
+
+Benefícios e recursos:
+
+Separação clara de responsabilidades: regras de negócio ficam independentes de frameworks, bibliotecas e de detalhes de infraestrutura.
+Testabilidade: o núcleo pode ser testado isoladamente trocando adaptadores por mocks ou doubles.
+Substituição e evolução: adaptar ou trocar uma interface externa (por exemplo, migrar o banco ou mudar a UI) exige alteração apenas no adaptador, não no domínio.
+Reuso e portabilidade: o mesmo core pode ser exposto por diferentes interfaces (CLI, REST, gRPC) sem mudar a lógica interna.
+Organização conceitual simples: inbound vs outbound, driving vs driven adapters — facilita entender fluxos de dados e dependências.
+Diferenças entre Hexagonal Architecture e Clean Architecture:
+
+Intenção similar: ambas visam isolar o domínio e minimizar dependências de infraestrutura.
+Foco e metáfora: Hexagonal usa a metáfora de portas e adaptadores (uma topologia que enfatiza duas direções de interação). Clean Architecture (Robert C. Martin) apresenta camadas concêntricas com a regra de dependência (camadas externas dependem das internas), e enfatiza casos de uso, entidades e interfaces entre camadas.
+Granularidade: Clean costuma ser mais prescritiva em termos de camadas (entities, use cases, interface adapters, frameworks) enquanto Hexagonal é mais direto sobre pontos de entrada/saída e facilita enxergar adaptadores simétricos. Em prática, os dois podem ser combinados: um core em Clean pode expor ports/inputs no estilo hexagonal.
+Minha opinião sobre aplicabilidade e informações a considerar:
+A Arquitetura Hexagonal é aplicável a muitos projetos, especialmente onde testabilidade, manutenção e evolução das integrações são importantes (sistemas médios a grandes, domínios complexos). Para projetos muito pequenos ou protótipos rápidos pode introduzir complexidade e overhead desnecessários. Antes de adotá-la, considere: complexidade do domínio, expectativa de mudanças nas integrações, maturidade da equipe (familiaridade com o padrão), custo de investimento inicial, requisitos de performance e restrições de infraestrutura ou legado. Avalie também se os benefícios de desacoplamento e teste compensam a sobrecarga de abstrações para o escopo do projeto.
